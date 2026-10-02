@@ -3,3 +3,7 @@
 body {
     @apply bg-slate-900;
 }
+
+.table tbody tr:last-child {
+    @apply border-b-0;
+}

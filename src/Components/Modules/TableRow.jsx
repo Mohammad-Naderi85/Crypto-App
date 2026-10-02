@@ -3,19 +3,19 @@ import chartDown from "../../assets/chart-down.svg";
 
 const TableRow = ({ coin }) => {
   return (
-    <tr className="p-2">
-        <td className="">
+    <tr className="p-2 border-b border-gray-500">
+        <td className="px-8 py-5 text-white">
             <div className="flex items-center gap-x-3">
                 <img src={coin.image} alt={coin.name} className="w-8 h-8 rounded-full" />
                 <span className="text-gray-50 text-md font-semibold">{coin.symbol.toUpperCase()}</span>
             </div>
         </td>
-        <td className="">{coin.name}</td>
-        <td className="">${coin.current_price.toLocaleString()}</td>
-        <td className="">%{coin.price_change_percentage_24h}</td>
-        <td className="">{coin.total_volume.toLocaleString()}</td>
-        <td className="">
-            <img src={coin.price_change_percentage_24h > 0 ? chartUp : chartDown} alt={coin.name} />
+        <td className="px-8 py-5 text-white">{coin.name}</td>
+        <td className="px-8 py-5 text-white">${coin.current_price.toLocaleString()}</td>
+        <td className="px-8 py-5 text-white">%{coin.price_change_percentage_24h}</td>
+        <td className="px-8 py-5 text-white">{coin.total_volume.toLocaleString()}</td>
+        <td className="px-8 py-5 text-white min-w-36">
+            <img src={coin.price_change_percentage_24h > 0 ? chartUp : chartDown} alt={coin.name} className="w-20 h-20 md:w-auto md:h-auto" />
         </td>
     </tr>
   );
