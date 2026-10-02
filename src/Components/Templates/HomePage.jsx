@@ -1,5 +1,5 @@
-import Header from "../Modules/Header.jsx";
-import TableCoins from "../Modules/TableCoins.jsx";
+import Header from "../modules/Header.jsx";
+import TableCoins from "../modules/TableCoins.jsx";
 
 const HomePage = () => {
   return (

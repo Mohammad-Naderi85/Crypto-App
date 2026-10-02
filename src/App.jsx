@@ -1,5 +1,5 @@
-import HomePage from "./Components/Templates/HomePage.jsx";
-import CryptoProvider from "./Context/CryptoProvider.jsx";
+import HomePage from "./components/Templates/HomePage.jsx";
+import CryptoProvider from "./context/CryptoProvider.jsx";
 
 const App = () => {
   return (
