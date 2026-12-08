@@ -5,19 +5,20 @@ import { cryptoApi, getCoinsList } from "../../services/cryptoApi.js";
 import TableRow from "./TableRow.jsx";
 import { RotatingLines } from "react-loader-spinner";
 import Pagination from "./Pagination.jsx";
+import Filters from "./Filters.jsx";
 
 const TableCoins = () => {
-  const { coins, setCoins, page } = useContext(CryptoContext);
+  const { coins, setCoins, page, currency } = useContext(CryptoContext);
   const [isLoading, setIsLoading] = useState(true);
   
   useEffect(() => {
     setIsLoading(true);
-    cryptoApi.get(getCoinsList(page))
+    cryptoApi.get(getCoinsList(page, currency))
         .then((res) => {
             setCoins(res.data);
             setIsLoading(false);
         });
-  }, [page]);
+  }, [page, currency]);
 
   return (
     <>
@@ -36,7 +37,8 @@ const TableCoins = () => {
             
         ): (
             <>
-                <div className="overflow-x-auto rounded-2xl bg-slate-800 mt-20">
+                <Filters />
+                <div className="overflow-x-auto rounded-2xl bg-slate-800">
                     <table className="table w-full border-collapse">
                         <thead className="border-b border-gray-500 pb-2 mb-5 text-left rounded-2xl bg-slate-600">
                             <tr className="">

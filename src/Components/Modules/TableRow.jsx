@@ -1,7 +1,16 @@
 import chartUp from "../../assets/chart-up.svg";
 import chartDown from "../../assets/chart-down.svg";
+import { useContext } from "react";
+import { CryptoContext } from "../../context/CryptoProvider";
 
 const TableRow = ({ coin }) => {
+  const { currency } = useContext(CryptoContext);
+
+  const currencyUnit = () => {
+    if(currency === "usd") return "$";
+    else if(currency === "eur") return "€";
+    else return "¥";
+  };
   return (
     <tr className="p-2 border-b border-gray-500">
         <td className="px-8 py-5 text-white">
@@ -11,7 +20,7 @@ const TableRow = ({ coin }) => {
             </div>
         </td>
         <td className="px-8 py-5 text-white">{coin.name}</td>
-        <td className="px-8 py-5 text-white">${coin.current_price.toLocaleString()}</td>
+        <td className="px-8 py-5 text-white">{currencyUnit()}{coin.current_price.toLocaleString()}</td>
         <td className="px-8 py-5 text-white">%{coin.price_change_percentage_24h}</td>
         <td className="px-8 py-5 text-white">{coin.total_volume.toLocaleString()}</td>
         <td className="px-8 py-5 text-white min-w-36">
