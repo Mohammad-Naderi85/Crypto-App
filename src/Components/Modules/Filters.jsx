@@ -5,9 +5,10 @@ import { RotatingLines } from "react-loader-spinner";
 
 const Filters = () => {
   const [search, setSearch] = useState("");
+  const [isSearch, setIsSearch] = useState(false);
   const [searchCoins, setSearchCoins] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
-  const { currency, setCurrency, isSearch, setIsSearch } = useContext(CryptoContext);
+  const { currency, setCurrency } = useContext(CryptoContext);
 
 
   useEffect(() => {

@@ -8,7 +8,8 @@ import Pagination from "./Pagination.jsx";
 import Filters from "./Filters.jsx";
 
 const TableCoins = () => {
-  const { coins, setCoins, page, currency } = useContext(CryptoContext);
+  const [coins, setCoins] = useState([]);
+  const { page, currency } = useContext(CryptoContext);
   const [isLoading, setIsLoading] = useState(true);
   
   useEffect(() => {
