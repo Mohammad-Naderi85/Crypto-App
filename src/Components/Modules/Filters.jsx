@@ -1,14 +1,16 @@
 import { useContext, useEffect, useState } from "react";
 import { CryptoContext } from "../../context/CryptoProvider";
-import { cryptoApi, getSearchCoins } from "../../Services/cryptoApi";
+import { cryptoApi, getCoin, getMarketChart, getSearchCoins } from "../../Services/cryptoApi";
 import { RotatingLines } from "react-loader-spinner";
 
 const Filters = () => {
   const [search, setSearch] = useState("");
   const [isSearch, setIsSearch] = useState(false);
   const [searchCoins, setSearchCoins] = useState([]);
+  const [coinData, setCoinData] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const { currency, setCurrency } = useContext(CryptoContext);
+
+  const { currency, setCurrency, setChart } = useContext(CryptoContext);
 
 
   useEffect(() => {
@@ -23,7 +25,7 @@ const Filters = () => {
     };
     const controller = new AbortController();
     const timeout = setTimeout(() => {
-        cryptoApi.get(getSearchCoins(search), { signal: controller.signal })
+      cryptoApi.get(getSearchCoins(search), { signal: controller.signal })
           .then((res) => {
             if(res.data.coins) setSearchCoins(res.data.coins);
             else alert(res.status.error_message);
@@ -40,6 +42,28 @@ const Filters = () => {
       clearTimeout(timeout);
     };
   }, [search]);
+
+
+
+  const showChartModalHandler = async (coin) => {
+      try {
+        const coinRes = await cryptoApi.get(getCoin(coin.id));
+        setCoinData(coinRes.data);
+        const coinDetail = {
+          name: coinRes.data.name,
+          image: coinRes.data.image.thumb,
+          current_price: coinRes.data.market_data.current_price.usd,
+          ath: coinRes.data.market_data.ath.usd,
+          market_cap: coinRes.data.market_data.market_cap.usd,
+        };
+
+        const chartRes = await cryptoApi.get(getMarketChart(coin.id));
+        setChart({ ...chartRes.data, coin: coinDetail, });
+      } catch (err) {
+        alert(err.message)
+      };
+  };
+
   return (
     <>
       <div className="mb-5 mt-10 flex items-center gap-x-3 relative">
@@ -57,7 +81,7 @@ const Filters = () => {
         </select>
         {/* Search Result */}
         {isSearch && (
-          <div className="bg-slate-600 p-5 w-[25%] min-h-64 rounded-2xl absolute top-16 shadow-2xl flex flex-col justify-center items-center">
+          <div className="bg-slate-600 p-5 w-[25%] h-96 overflow-y-auto rounded-2xl absolute top-16 shadow-sm shadow-slate-500 flex flex-col justify-center items-center">
             {isLoading && (
               <div className="text-center flex justify-center items-center">
                 <RotatingLines
@@ -74,7 +98,7 @@ const Filters = () => {
 
             {!searchCoins.length && !isLoading ? <p className="text-center text-white">Not Found !</p> : (
               searchCoins.map((coin) => (
-                <div className="w-full flex items-center gap-x-2 py-5 border-b border-gray-500 first:pt-0 last:border-b-0 last:pb-0" key={coin.id}>
+                <div className="w-full flex items-center gap-x-2 py-5 border-b border-gray-500 first:pt-0 first:border-t-0 last:border-b-0 last:pb-0 cursor-pointer" key={coin.id} onClick={() => showChartModalHandler(coin)}>
                   <img src={coin.thumb} alt={coin.name} className="w-8 h-8 rounded-full" />
                   <h4 className="text-white text-md font-medium">{coin.name}</h4>
                 </div>

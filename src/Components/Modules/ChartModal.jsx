@@ -6,7 +6,6 @@ import { ResponsiveContainer, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend
 const ChartModal = () => {
   const [type, setType] = useState("prices");
   const { chart, setChart } = useContext(CryptoContext);
-  console.log(chart.coin)
 
 
   const typeHandler = (e) => {

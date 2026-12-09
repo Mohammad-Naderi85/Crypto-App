@@ -10,3 +10,5 @@ export const getCoinsList = (page, currency) => `/coins/markets?vs_currency=${cu
 export const getSearchCoins = (query) => `/search?query=${query}&x_cg_demo_api_key=${API_KEY}`;
 
 export const getMarketChart = (coin) => `/coins/${coin}/market_chart?vs_currency=usd&days=7&x_cg_demo_api_key=${API_KEY}`;
+
+export const getCoin = (id) => `/coins/${id}`;

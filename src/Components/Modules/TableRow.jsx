@@ -11,7 +11,6 @@ const TableRow = ({ coin }) => {
     cryptoApi.get(getMarketChart(coin.id))
       .then((res) => {
         setChart({ ...res.data, coin });
-        console.log(res.data)
       }).catch((err) => {
         alert(err.message)
       });

@@ -5,6 +5,5 @@ export const convertData = (data, type) => {
             [type]: item[1],
         };
     });
-    console.log(convertedData);
     return convertedData;
 };
