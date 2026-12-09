@@ -1,16 +1,51 @@
-# React + Vite
+# 🪙 Crypto App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+🚀 A modern and responsive **Crypto App** built with **React** and **Tailwind CSS**, using the CoinGecko API to display cryptocurrency market data.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- 📊 Display cryptocurrency market data
+- 🔍 Search for cryptocurrencies
+- 📈 View interactive price charts
+- 💱 Support for USD, EUR, and JPY currencies
+- 📱 Fully responsive design
+- 🧩 Global state management with Context API
 
-## React Compiler
+## 🛠️ Technologies
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- ⚛️ React
+- 🎨 Tailwind CSS
+- 🔄 Axios
+- 📈 Recharts
+- 🧩 Context API
+- 🌐 CoinGecko API
 
-## Expanding the ESLint configuration
+## 🚀 Installation
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/Mohammad-Naderi85/Crypto-App.git
+```
+
+**2. Install dependencies**
+
+```bash
+npm install
+```
+
+**3. Run the project**
+
+```bash
+npm run dev
+```
+
+## ⚠️ API Notice
+
+🌐 This project uses the [CoinGecko API](https://www.coingecko.com/) to fetch cryptocurrency data.
+
+Due to internet restrictions and regional connectivity issues, the API may not be accessible through some internet service providers.
+
+---
+
+### Developed By Mohammad Naderi 💙
