@@ -67,21 +67,24 @@ const Filters = () => {
   return (
     <>
       <div className="mb-5 mt-10 flex items-center gap-x-3 relative">
-        <input
-          type="search"
-          placeholder="Search ..."
-          className="px-5 py-3 bg-slate-600 text-white rounded-2xl focus:outline-2 focus:outline-blue-500 focus:outline-offset-4 placeholder:text-white"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-        <select className="px-5 py-3 bg-slate-600 text-white rounded-2xl focus:outline-2 focus:outline-blue-500 focus:outline-offset-4 placeholder:text-white" value={currency} onChange={(e) => setCurrency(e.target.value)}>
-          <option value="usd">USD</option>
-          <option value="eur">EUR</option>
-          <option value="jpy">JPY</option>
-        </select>
+        <div className="flex items-center gap-x-3 w-full">
+          <input
+            type="search"
+            placeholder="Search ..."
+            className="w-3/5 sm:w-4/5 md:w-[25%] px-5 py-3 bg-slate-600 text-white rounded-2xl focus:outline-2 focus:outline-blue-500 focus:outline-offset-4 placeholder:text-white"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          <select className="w-2/5 md:w-1/5 lg:w-auto px-5 py-3 bg-slate-600 text-white rounded-2xl focus:outline-2 focus:outline-blue-500 focus:outline-offset-4 placeholder:text-white" value={currency} onChange={(e) => setCurrency(e.target.value)}>
+            <option value="usd">USD</option>
+            <option value="eur">EUR</option>
+            <option value="jpy">JPY</option>
+          </select>
+        </div>
+
         {/* Search Result */}
         {isSearch && (
-          <div className="bg-slate-600 p-5 w-[25%] h-96 overflow-y-auto rounded-2xl absolute top-16 shadow-sm shadow-slate-500 flex flex-col justify-center items-center">
+          <div className="bg-slate-600 p-5 w-3/5 sm:w-[25%] h-96 overflow-y-auto rounded-2xl absolute top-16 shadow-sm shadow-slate-500 flex flex-col justify-center items-center">
             {isLoading && (
               <div className="text-center flex justify-center items-center">
                 <RotatingLines
