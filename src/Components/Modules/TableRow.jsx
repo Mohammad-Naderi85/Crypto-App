@@ -2,9 +2,20 @@ import chartUp from "../../assets/chart-up.svg";
 import chartDown from "../../assets/chart-down.svg";
 import { useContext } from "react";
 import { CryptoContext } from "../../context/CryptoProvider";
+import { cryptoApi, getMarketChart } from "../../Services/cryptoApi.js";
 
 const TableRow = ({ coin }) => {
-  const { currency } = useContext(CryptoContext);
+  const { currency, setChart } = useContext(CryptoContext);
+
+  const showChartModalHandler = () => {
+    cryptoApi.get(getMarketChart(coin.id))
+      .then((res) => {
+        setChart({ ...res.data, coin });
+        console.log(res.data)
+      }).catch((err) => {
+        alert(err.message)
+      });
+  };
 
   const currencyUnit = () => {
     if(currency === "usd") return "$";
@@ -12,7 +23,7 @@ const TableRow = ({ coin }) => {
     else return "¥";
   };
   return (
-    <tr className="p-2 border-b border-gray-500">
+    <tr className="p-2 border-b border-gray-500 cursor-pointer" onClick={showChartModalHandler}>
         <td className="px-8 py-5 text-white">
             <div className="flex items-center gap-x-3">
                 <img src={coin.image} alt={coin.name} className="w-8 h-8 rounded-full" />

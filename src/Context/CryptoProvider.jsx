@@ -7,9 +7,11 @@ const CryptoProvider = ({ children }) => {
   const [page, setPage] = useState(1);
   // For Filters
   const [currency, setCurrency] = useState("usd");
+  // For Chart Modal
+  const [chart, setChart] = useState(null);
 
   return (
-    <CryptoContext.Provider value={{ page, setPage, currency, setCurrency }}>
+    <CryptoContext.Provider value={{ page, setPage, currency, setCurrency, chart, setChart }}>
         {children}
     </CryptoContext.Provider>
   );
