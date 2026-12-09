@@ -1,4 +1,4 @@
-# 🪙 Crypto App
+# 💎 Crypto App
 
 🚀 A modern and responsive **Crypto App** built with **React** and **Tailwind CSS**, using the CoinGecko API to display cryptocurrency market data.
 
