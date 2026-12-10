@@ -1,4 +1,4 @@
-import HomePage from "./components/Templates/HomePage.jsx";
+import HomePage from "./components/templates/HomePage.jsx";
 import CryptoProvider from "./context/CryptoProvider.jsx";
 
 const App = () => {

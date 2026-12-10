@@ -2,7 +2,7 @@ import chartUp from "../../assets/chart-up.svg";
 import chartDown from "../../assets/chart-down.svg";
 import { useContext } from "react";
 import { CryptoContext } from "../../context/CryptoProvider";
-import { cryptoApi, getMarketChart } from "../../Services/cryptoApi.js";
+import { cryptoApi, getMarketChart } from "../../services/cryptoApi.js";
 
 const TableRow = ({ coin }) => {
   const { currency, setChart } = useContext(CryptoContext);

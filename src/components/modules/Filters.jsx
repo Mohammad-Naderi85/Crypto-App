@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import { CryptoContext } from "../../context/CryptoProvider";
-import { cryptoApi, getCoin, getMarketChart, getSearchCoins } from "../../Services/cryptoApi";
+import { cryptoApi, getCoin, getMarketChart, getSearchCoins } from "../../services/cryptoApi";
 import { RotatingLines } from "react-loader-spinner";
 
 const Filters = () => {
